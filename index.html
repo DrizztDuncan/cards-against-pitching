@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cards Against Pitching</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">party game prototype</p>
+          <h1>Cards Against Pitching</h1>
+        </div>
+        <div class="round-chip" aria-live="polite">
+          <span>Round</span>
+          <strong id="roundNumber">1</strong>
+        </div>
+      </header>
+
+      <main>
+        <section class="theme-strip" aria-label="Choose a theme">
+          <button class="theme-button active" data-theme="pitching" type="button">
+            <span class="theme-mark pitching"></span>
+            Pitching
+          </button>
+          <button class="theme-button" data-theme="dating" type="button">
+            <span class="theme-mark dating"></span>
+            Dating
+          </button>
+          <button class="theme-button" data-theme="startup" type="button">
+            <span class="theme-mark startup"></span>
+            Startup
+          </button>
+        </section>
+
+        <section class="game-layout">
+          <aside class="control-panel" aria-label="Game controls">
+            <div class="panel-block">
+              <label for="laneSelect">Market / lane</label>
+              <select id="laneSelect"></select>
+            </div>
+
+            <div class="panel-grid">
+              <button id="drawPrompt" class="command primary" type="button">Draw Prompt</button>
+              <button id="drawHand" class="command" type="button">Deal Hand</button>
+              <button id="newRound" class="command" type="button">New Round</button>
+              <button id="resetGame" class="command quiet" type="button">Reset</button>
+            </div>
+
+            <div class="panel-block">
+              <label for="playerName">Player name</label>
+              <div class="inline-form">
+                <input id="playerName" type="text" value="Player 1" />
+                <button id="addPlayer" class="icon-button" type="button" title="Add player">+</button>
+              </div>
+            </div>
+
+            <div class="scoreboard">
+              <div class="scoreboard-head">
+                <h2>Score</h2>
+                <span id="judgeName">Judge: Player 1</span>
+              </div>
+              <div id="players"></div>
+            </div>
+          </aside>
+
+          <section class="table-surface" aria-label="Game table">
+            <div class="prompt-zone">
+              <article class="black-card" id="promptCard">
+                <span class="card-kicker" id="promptLane">AI Productivity</span>
+                <p id="promptText">Draw a prompt to start the roast.</p>
+                <span class="card-id" id="promptId">B000</span>
+              </article>
+
+              <div class="round-notes">
+                <h2 id="themeTitle">Pitching</h2>
+                <p id="themeDescription"></p>
+                <div class="sheet-links" id="sheetLinks"></div>
+              </div>
+            </div>
+
+            <div class="submissions">
+              <div class="section-head">
+                <h2>Submitted Answers</h2>
+                <span id="submissionCount">0 cards</span>
+              </div>
+              <div id="submissions"></div>
+            </div>
+
+            <div class="hand-zone">
+              <div class="section-head">
+                <h2>Your Hand</h2>
+                <span>Pick one white card</span>
+              </div>
+              <div id="hand" class="hand"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="answerTemplate">
+      <button class="white-card" type="button">
+        <span class="card-kicker"></span>
+        <p></p>
+        <span class="card-id"></span>
+      </button>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
